@@ -2071,6 +2071,8 @@ bool wlsession_init( void ) {
 
 	wlserver.wayland_display = new lilypad::WaylandDisplay;
 	wlserver.display = wlserver.wayland_display->GetWlDisplay();
+	// Tolerate transient client backpressure without disconnecting Xwayland.
+	wl_display_set_default_max_buffer_size( wlserver.display, 1024 * 1024 );
 	wlserver.event_loop = wlserver.wayland_display->GetEventLoop();
 	wlserver_emit( [] { pthread_setname_np( pthread_self(), "gamescope-wlcmd" ); } );
 	wlserver_emit_and_wait( [] { s_bInitted = wlsession_create(); } );
